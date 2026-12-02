@@ -4,6 +4,8 @@
 - 로스터: sportsdataverse-data `nba_stats_rosters/rosters_2019.csv`
 - 능력치 지표: FiveThirtyEight `nba-raptor/modern_RAPTOR_by_player.csv` (season=2018, 2019)
 - 포지션 보정: sportsdataverse-data `nba_stats_player_season_stats/player_season_stats_2019.csv`
+- 누락 구단 보충: rosters_2019.csv에 ATL·ORL이 없어, 위 시즌 기록의 최종 소속으로 선수단을 만들고
+  신상 정보(포지션·키·생년월일·경력)는 `rosters_2018.csv`, `rosters_2020.csv`에서 가져온다.
 
 실행: python3 scripts/build_seed.py
 결과: backend/src/main/resources/seed/teams.csv, players.csv
@@ -19,8 +21,9 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 CACHE = ROOT / "scripts" / ".cache"
 OUT = ROOT / "backend" / "src" / "main" / "resources" / "seed"
 
-ROSTER_URL = ("https://github.com/sportsdataverse/sportsdataverse-data/releases/download/"
-              "nba_stats_rosters/rosters_2019.csv")
+ROSTER_BASE = ("https://github.com/sportsdataverse/sportsdataverse-data/releases/download/"
+               "nba_stats_rosters/")
+ROSTER_URL = ROSTER_BASE + "rosters_2019.csv"
 STATS_URL = ("https://github.com/sportsdataverse/sportsdataverse-data/releases/download/"
              "nba_stats_player_season_stats/player_season_stats_2019.csv")
 RAPTOR_URL = ("https://raw.githubusercontent.com/fivethirtyeight/data/"
@@ -162,8 +165,54 @@ def load_ast_pct():
     return ast
 
 
+def supplement_missing_teams(rosters):
+    """rosters_2019.csv에 없는 구단의 선수단을 2018-19 정규시즌 기록의 최종 소속으로 만든다.
+
+    신상 정보는 직전(2017-18)·다음(2019-20) 시즌 로스터에서 찾고, 경력은 2018-19 기준으로 맞춘다.
+    신상 정보를 찾지 못한 선수는 건너뛴다.
+    """
+    present = {r["team_id"] for r in rosters}
+    missing = {abbr: team_id for team_id, (abbr, _, _) in TEAMS.items() if team_id not in present}
+    if not missing:
+        return [], []
+
+    bio = {}
+    for year, exp_shift in (("2018", 1), ("2020", -1)):
+        path = fetch(ROSTER_BASE + f"rosters_{year}.csv", f"rosters_{year}.csv")
+        for r in csv.DictReader(open(path, encoding="utf-8")):
+            if r["player_id"] in bio:
+                continue
+            exp = 0 if r["exp"] in ("", "R") else int(float(r["exp"]))
+            bio[r["player_id"]] = dict(r, exp=str(max(0, exp + exp_shift)))
+
+    on_roster = {r["player_id"] for r in rosters}
+    added, skipped, seen = [], [], set()
+    for row in csv.DictReader(open(fetch(STATS_URL, "player_season_stats_2019.csv"), encoding="utf-8")):
+        pid = row["player_id"]
+        if (row["season_type"] != "regular-season" or row["team_abbreviation"] not in missing
+                or pid in seen or pid in on_roster):
+            continue
+        seen.add(pid)
+        if pid not in bio:
+            skipped.append(row["player_name"])
+            continue
+        b = bio[pid]
+        added.append({
+            "team_id": missing[row["team_abbreviation"]],
+            "player": row["player_name"],
+            "player_id": pid,
+            "position": b["position"],
+            "height": b["height"],
+            "birth_date": b["birth_date"],
+            "exp": b["exp"],
+        })
+    return added, skipped
+
+
 def main():
     rosters = list(csv.DictReader(open(fetch(ROSTER_URL, "rosters_2019.csv"), encoding="utf-8")))
+    supplemented, skipped = supplement_missing_teams(rosters)
+    rosters += supplemented
     raptor = load_raptor()
     ast = load_ast_pct()
 
@@ -208,7 +257,10 @@ def main():
         w.writeheader()
         w.writerows(players)
 
-    print(f"teams={len(TEAMS)} players={len(players)} dropped={dropped} unmatched={len(unmatched)}")
+    print(f"teams={len(TEAMS)} players={len(players)} dropped={dropped} "
+          f"supplemented={len(supplemented)} unmatched={len(unmatched)}")
+    if skipped:
+        print("신상 정보 없음(제외):", ", ".join(skipped))
     if unmatched:
         print("RAPTOR 기록 없음:", ", ".join(unmatched))
 

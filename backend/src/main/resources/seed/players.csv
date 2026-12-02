@@ -1,4 +1,19 @@
 name,team,position,age,rating,potential,salary
+John Collins,ATL,PF,21,80,92,7960000
+Dewayne Dedmon,ATL,C,29,76,76,9530000
+Kent Bazemore,ATL,SG,29,74,74,7860000
+Alex Len,ATL,C,25,72,76,6330000
+Vince Carter,ATL,SG,41,72,72,6330000
+Taurean Prince,ATL,SF,24,71,77,3370000
+Trae Young,ATL,PG,20,71,84,3370000
+Kevin Huerter,ATL,SF,20,70,83,2960000
+DeAndre' Bembry,ATL,SG,24,69,75,2580000
+Justin Anderson,ATL,SG,24,66,72,1590000
+Daniel Hamilton,ATL,SF,23,64,72,1070000
+Deyonta Davis,ATL,C,21,64,76,1070000
+Omari Spellman,ATL,SF,21,64,76,1070000
+Miles Plumlee,ATL,C,30,63,63,1440000
+Alex Poythress,ATL,PF,25,61,65,840000
 Spencer Dinwiddie,BKN,SG,25,81,85,14270000
 Shabazz Napier,BKN,PG,27,79,79,12280000
 D'Angelo Russell,BKN,PG,22,78,88,6800000
@@ -299,6 +314,21 @@ Patrick Patterson,OKC,PF,29,65,65,2190000
 Deonte Burton,OKC,SG,24,64,70,1070000
 Donte Grantham,OKC,SF,23,63,71,860000
 Hamidou Diallo,OKC,SG,20,63,76,860000
+Nikola Vučević,ORL,C,27,86,86,19740000
+Aaron Gordon,ORL,PF,23,79,87,12280000
+D.J. Augustin,ORL,PG,30,77,77,10420000
+Evan Fournier,ORL,SF,25,77,81,10420000
+Terrence Ross,ORL,SF,27,77,77,10420000
+Jonathan Isaac,ORL,PF,21,76,88,5720000
+Khem Birch,ORL,C,26,75,77,5210000
+Michael Carter-Williams,ORL,PG,27,72,72,6330000
+Jerian Grant,ORL,PG,26,70,72,2960000
+Wes Iwundu,ORL,SF,23,69,77,2580000
+Markelle Fultz,ORL,PG,20,65,78,1320000
+Amile Jefferson,ORL,PF,25,64,68,1070000
+Jarell Martin,ORL,PF,24,64,70,1070000
+Melvin Frazier Jr.,ORL,SG,22,63,73,860000
+Mo Bamba,ORL,C,20,60,73,840000
 Jimmy Butler III,PHI,SF,29,94,94,29870000
 Joel Embiid,PHI,C,24,93,99,17110000
 JJ Redick,PHI,SG,34,81,81,14270000
