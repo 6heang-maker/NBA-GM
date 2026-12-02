@@ -13,6 +13,7 @@ public record PlayerRequest(
         @NotNull @Min(18) @Max(45) Integer age,
         @NotNull Position position,
         @NotNull @Min(0) @Max(100) Integer rating,
+        @NotNull @Min(0) @Max(100) Integer potential,
         @NotNull @PositiveOrZero Long salary,
         Long teamId
 ) {}

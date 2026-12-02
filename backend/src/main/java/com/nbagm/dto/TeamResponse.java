@@ -6,9 +6,10 @@ import com.nbagm.entity.Team;
 public record TeamResponse(
         Long id,
         String name,
+        String abbreviation,
         Conference conference
 ) {
     public static TeamResponse from(Team team) {
-        return new TeamResponse(team.getId(), team.getName(), team.getConference());
+        return new TeamResponse(team.getId(), team.getName(), team.getAbbreviation(), team.getConference());
     }
 }
