@@ -22,6 +22,9 @@ public class Player {
     private int rating;
 
     @Column(nullable = false)
+    private int potential;
+
+    @Column(nullable = false)
     private long salary;
 
     @ManyToOne(fetch = FetchType.LAZY)
@@ -31,20 +34,22 @@ public class Player {
     protected Player() {
     }
 
-    public Player(String name, int age, Position position, int rating, long salary, Team team) {
+    public Player(String name, int age, Position position, int rating, int potential, long salary, Team team) {
         this.name = name;
         this.age = age;
         this.position = position;
         this.rating = rating;
+        this.potential = potential;
         this.salary = salary;
         this.team = team;
     }
 
-    public void update(String name, int age, Position position, int rating, long salary, Team team) {
+    public void update(String name, int age, Position position, int rating, int potential, long salary, Team team) {
         this.name = name;
         this.age = age;
         this.position = position;
         this.rating = rating;
+        this.potential = potential;
         this.salary = salary;
         this.team = team;
     }
@@ -56,6 +61,7 @@ public class Player {
     public int getRating() { return rating; }
     public long getSalary() { return salary; }
     public Team getTeam() { return team; }
+    public int getPotential() { return potential; }
 }
 
 

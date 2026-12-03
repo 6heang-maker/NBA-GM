@@ -1,0 +1,31 @@
+abbreviation,name,conference
+ATL,Atlanta Hawks,EAST
+BKN,Brooklyn Nets,EAST
+BOS,Boston Celtics,EAST
+CHA,Charlotte Hornets,EAST
+CHI,Chicago Bulls,EAST
+CLE,Cleveland Cavaliers,EAST
+DAL,Dallas Mavericks,WEST
+DEN,Denver Nuggets,WEST
+DET,Detroit Pistons,EAST
+GSW,Golden State Warriors,WEST
+HOU,Houston Rockets,WEST
+IND,Indiana Pacers,EAST
+LAC,LA Clippers,WEST
+LAL,Los Angeles Lakers,WEST
+MEM,Memphis Grizzlies,WEST
+MIA,Miami Heat,EAST
+MIL,Milwaukee Bucks,EAST
+MIN,Minnesota Timberwolves,WEST
+NOP,New Orleans Pelicans,WEST
+NYK,New York Knicks,EAST
+OKC,Oklahoma City Thunder,WEST
+ORL,Orlando Magic,EAST
+PHI,Philadelphia 76ers,EAST
+PHX,Phoenix Suns,WEST
+POR,Portland Trail Blazers,WEST
+SAC,Sacramento Kings,WEST
+SAS,San Antonio Spurs,WEST
+TOR,Toronto Raptors,EAST
+UTA,Utah Jazz,WEST
+WAS,Washington Wizards,EAST

@@ -61,6 +61,7 @@ public class PlayerService {
                 request.age(),
                 request.position(),
                 request.rating(),
+                request.potential(),
                 request.salary(),
                 getTeamOrNull(request.teamId())
         );
@@ -75,6 +76,7 @@ public class PlayerService {
                 request.age(),
                 request.position(),
                 request.rating(),
+                request.potential(),
                 request.salary(),
                 getTeamOrNull(request.teamId())
         );
